@@ -329,6 +329,12 @@ export default function ShoppingList({ onShoppingChanged, refreshKey = 0 }) {
         a.name.localeCompare(b.name)
     );
 
+  // The whole list, not just the store or category being shown — finishing
+  // one store isn't the end of the trip. Held back until the last item has
+  // finished animating across, so the card doesn't appear over it.
+  const allDone =
+    groups.length > 0 && groups.every((g) => g.checked) && leaving.size === 0;
+
   const grabbedCount = visibleGroups.filter((g) => g.checked).length;
   const visibleCount = visibleGroups.length;
 
@@ -917,6 +923,39 @@ export default function ShoppingList({ onShoppingChanged, refreshKey = 0 }) {
                   ></div>
                 </div>
               </div>
+              {allDone ? (
+                <div className="list-card list-done">
+                  <span className="list-done-mark" aria-hidden="true">
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <h3 className="list-done-title">All done!</h3>
+                  <p className="list-done-text">
+                    You’ve grabbed all {groups.length}{' '}
+                    {groups.length === 1 ? 'item' : 'items'} on your list.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn-done-clear"
+                    onClick={clearList}
+                  >
+                    Clear List
+                  </button>
+                  <p className="list-done-hint">
+                    Or leave it — nothing goes until you clear it.
+                  </p>
+                </div>
+              ) : (
               <div className="list-card">
                 <p className="list-card-heading">
                   Remaining
@@ -924,26 +963,28 @@ export default function ShoppingList({ onShoppingChanged, refreshKey = 0 }) {
                     ({remainingItems.length})
                   </span>
                 </p>
-                {remainingItems.length > 0 ? (
-                  remainingSections.map(({ category, items: rows }) => (
-                    <div className="remaining-category" key={category}>
-                      <p className="remaining-category-title">
-                        <CategoryIcon
-                          name={category}
-                          size={16}
-                          className="remaining-category-icon"
-                        />
-                        {category}
-                      </p>
-                      <ul className="items-list">
-                        {rows.map((row) => renderItem(row, { showCategory: false }))}
-                      </ul>
-                    </div>
-                  ))
-                ) : (
-                  <p className="list-card-empty">Everything’s in the cart.</p>
+                {remainingSections.map(({ category, items: rows }) => (
+                  <div className="remaining-category" key={category}>
+                    <p className="remaining-category-title">
+                      <CategoryIcon
+                        name={category}
+                        size={16}
+                        className="remaining-category-icon"
+                      />
+                      {category}
+                    </p>
+                    <ul className="items-list">
+                      {rows.map((row) => renderItem(row, { showCategory: false }))}
+                    </ul>
+                  </div>
+                ))}
+                {remainingItems.length === 0 && (
+                  <p className="list-card-empty">
+                    Nothing left here — check the other filters.
+                  </p>
                 )}
               </div>
+              )}
 
               {/* Checked items park down here, out of the way of what's still
                   to find. Collapsed until asked for. */}

@@ -181,6 +181,83 @@
   font-weight: 400;
 }
 
+/* Stands in for Remaining once every item is checked off. */
+.list-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 24px;
+  animation: list-done-in 0.3s ease;
+}
+
+.list-done-mark {
+  display: grid;
+  place-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  background: var(--primary-tint);
+  border-radius: 50%;
+  color: var(--primary-dark);
+}
+
+.list-done-title {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.list-done-text {
+  margin: 0 0 1.25rem;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.btn-done-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 1.25rem;
+  background: var(--primary-solid);
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+@media (hover: hover) {
+  .btn-done-clear:hover {
+    background: var(--primary-solid-hover);
+  }
+}
+
+.btn-done-clear:focus,
+.btn-done-clear:focus-visible {
+  outline: none;
+}
+
+.list-done-hint {
+  margin: 0.75rem 0 0;
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+@keyframes list-done-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-done {
+    animation: none;
+  }
+}
+
 .list-card-empty {
   color: var(--text-light);
   font-size: 0.95rem;
